@@ -161,6 +161,8 @@ SENSORS: tuple[BrightEmsSensorDescription, ...] = (
         device_class=SensorDeviceClass.VOLTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        # The idle inverter leaves a residual reading while the AC output is off.
+        available_fn=lambda d: bool(d.get("ac_output")),
     ),
     BrightEmsSensorDescription(
         key="ac_output_frequency",
@@ -169,6 +171,8 @@ SENSORS: tuple[BrightEmsSensorDescription, ...] = (
         device_class=SensorDeviceClass.FREQUENCY,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+        # The idle inverter leaves a residual reading while the AC output is off.
+        available_fn=lambda d: bool(d.get("ac_output")),
     ),
     BrightEmsSensorDescription(
         key="grid_voltage",
@@ -202,6 +206,8 @@ SENSORS: tuple[BrightEmsSensorDescription, ...] = (
         device_class=SensorDeviceClass.ENERGY,
         state_class=SensorStateClass.TOTAL_INCREASING,
         suggested_display_precision=1,
+        # Input 60 reads 0 on the AFERIY P310 and FOSSiBOT F3600 Pro.
+        entity_registry_enabled_default=False,
     ),
     BrightEmsSensorDescription(
         key="active_faults",

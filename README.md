@@ -99,6 +99,8 @@ Holding 68 (auto shutdown), 17 (DC maximum current), 0 (factory reset) and 64 (p
 - **Grid voltage** is unavailable without AC input. In that state the station reports a small code instead, shown as the **AC input state code** diagnostic (15 = cold-temperature charge protection).
 - **Bypass** is only counted while the grid is present. These stations report inverter output (input 16) as 0, so with the grid present the AC output is pass-through, and without the grid it is all inverter.
 - **Solar voltage and current** are not available. The station does not expose them over Bluetooth.
+- **AC output voltage and frequency** are unavailable while the AC output is off. The idle inverter otherwise leaves a meaningless residual reading.
+- **Solar energy total** (input 60) is disabled by default. It reads 0 on the AFERIY P310 and FOSSiBOT F3600 Pro; enable it if your model reports it.
 
 ## How the derived flows work
 

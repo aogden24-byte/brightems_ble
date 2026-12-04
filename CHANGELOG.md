@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- AC output voltage and frequency are unavailable while the AC output is off, instead of showing the idle inverter's residual reading.
+- Solar energy total is disabled by default; input 60 reads 0 on the AFERIY P310 and FOSSiBOT F3600 Pro.
+
 ## 0.1.0
 
 First release.

@@ -234,3 +234,20 @@ async def test_generic_power_name_must_be_four_hex(hass: HomeAssistant) -> None:
         DOMAIN, context={"source": config_entries.SOURCE_BLUETOOTH}, data=_service_info("POWER-BANK-XL")
     )
     assert result["type"] is FlowResultType.ABORT and result["reason"] == "not_supported"
+
+
+async def test_ac_readings_only_while_ac_output_on(hass: HomeAssistant, entry) -> None:
+    assert hass.states.get("sensor.aferiy_ac_output_voltage").state == "119.2"
+    link = entry.runtime_data.link
+    link.input_regs[41] &= ~(1 << 11)  # system state bit 27: AC output off
+    link.input_regs[18] = 12  # residual reading from the idle inverter
+    link._on_data()
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.aferiy_ac_output_voltage").state == "unavailable"
+    assert hass.states.get("sensor.aferiy_ac_output_frequency").state == "unavailable"
+
+
+async def test_solar_energy_total_disabled_by_default(hass: HomeAssistant, entry) -> None:
+    from homeassistant.helpers import entity_registry as er
+
+    assert er.async_get(hass).async_get("sensor.aferiy_solar_energy_total").disabled_by is not None
