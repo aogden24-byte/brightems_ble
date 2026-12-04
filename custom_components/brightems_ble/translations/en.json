@@ -1,0 +1,394 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Choose a power station",
+        "description": "Found {count} power station(s) advertising nearby. If yours is not listed, close the BrightEMS app and disconnect any ESP32 that is connected to it (a station accepts one Bluetooth connection at a time), wait a minute, or enter its MAC address.",
+        "data": {
+          "address": "Power station"
+        }
+      },
+      "bluetooth_confirm": {
+        "title": "Add power station",
+        "description": "Add {name} ({address})? Close the BrightEMS app first: the station accepts one Bluetooth connection at a time.",
+        "data": {
+          "name": "Name"
+        }
+      },
+      "manual": {
+        "title": "Enter the MAC address",
+        "description": "The Bluetooth MAC address, for example DC:1E:D5:E4:5D:D6. Stations usually advertise as POWER-XXXX.",
+        "data": {
+          "address": "MAC address",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "invalid_mac": "That is not a valid MAC address (AA:BB:CC:DD:EE:FF)."
+    },
+    "abort": {
+      "already_configured": "This power station is already set up.",
+      "not_supported": "This Bluetooth device does not look like a BrightEMS power station."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection",
+        "description": "Pick a specific Bluetooth proxy to keep the connection off a busy one. ESPHome proxies hold about three active connections each.",
+        "data": {
+          "connection": "Connect through",
+          "scan_interval": "Live data interval",
+          "settings_interval": "Settings interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "soc": {
+        "name": "Battery"
+      },
+      "s1_soc": {
+        "name": "Expansion 1 battery"
+      },
+      "s2_soc": {
+        "name": "Expansion 2 battery"
+      },
+      "s3_soc": {
+        "name": "Expansion 3 battery"
+      },
+      "s4_soc": {
+        "name": "Expansion 4 battery"
+      },
+      "time_to_full": {
+        "name": "Time to full"
+      },
+      "time_to_empty": {
+        "name": "Time to empty"
+      },
+      "ac_input_power": {
+        "name": "AC charging power"
+      },
+      "dc_input_power": {
+        "name": "Solar (DC) input power"
+      },
+      "usbc_input_power": {
+        "name": "USB-C input power"
+      },
+      "total_input_power": {
+        "name": "Total input power"
+      },
+      "ac_output_power": {
+        "name": "AC output power"
+      },
+      "total_output_power": {
+        "name": "Total output power"
+      },
+      "light_power": {
+        "name": "Light power"
+      },
+      "ac_bypass_power": {
+        "name": "AC bypass power"
+      },
+      "ac_inverter_power": {
+        "name": "AC inverter power"
+      },
+      "dc_port_output_power": {
+        "name": "DC and USB output power"
+      },
+      "main_battery_charge_power": {
+        "name": "Main battery charge power"
+      },
+      "main_battery_discharge_power": {
+        "name": "Main battery discharge power"
+      },
+      "main_battery_net_power": {
+        "name": "Main battery net power"
+      },
+      "expansion_charge_power": {
+        "name": "Expansions charge power"
+      },
+      "expansion_discharge_power": {
+        "name": "Expansions discharge power"
+      },
+      "expansion_net_power": {
+        "name": "Expansions net power"
+      },
+      "battery_charge_power": {
+        "name": "All batteries charge power"
+      },
+      "battery_discharge_power": {
+        "name": "All batteries discharge power"
+      },
+      "battery_net_power": {
+        "name": "All batteries net power"
+      },
+      "usb_a1_power": {
+        "name": "USB-A 1 power"
+      },
+      "usb_a2_power": {
+        "name": "USB-A 2 power"
+      },
+      "usb_a3_power": {
+        "name": "USB-A 3 power"
+      },
+      "usb_c1_power": {
+        "name": "USB-C 1 power"
+      },
+      "usb_c2_power": {
+        "name": "USB-C 2 power"
+      },
+      "usb_c3_power": {
+        "name": "USB-C 3 power"
+      },
+      "usb_c4_power": {
+        "name": "USB-C 4 power"
+      },
+      "usb_c5_power": {
+        "name": "USB-C 5 power"
+      },
+      "usb1_power": {
+        "name": "USB 1 power"
+      },
+      "usb2_power": {
+        "name": "USB 2 power"
+      },
+      "usb3_power": {
+        "name": "USB 3 power"
+      },
+      "car_port_power": {
+        "name": "Car port power"
+      },
+      "dc5521_power": {
+        "name": "DC 5521 power"
+      },
+      "xt60_power": {
+        "name": "XT60 output power"
+      },
+      "wireless_power": {
+        "name": "Wireless charger power"
+      },
+      "ac_output_voltage": {
+        "name": "AC output voltage"
+      },
+      "ac_output_frequency": {
+        "name": "AC output frequency"
+      },
+      "grid_voltage": {
+        "name": "Grid voltage"
+      },
+      "grid_frequency": {
+        "name": "Grid frequency"
+      },
+      "ac_charge_level_watts": {
+        "name": "AC charge level"
+      },
+      "ac_charge_delay_remaining": {
+        "name": "AC charge delay remaining"
+      },
+      "pv_energy_total": {
+        "name": "Solar energy total"
+      },
+      "active_faults": {
+        "name": "Active faults"
+      },
+      "usable_capacity": {
+        "name": "Usable capacity"
+      },
+      "rated_capacity_wh": {
+        "name": "Rated capacity"
+      },
+      "rated_capacity_ah": {
+        "name": "Rated capacity (Ah)"
+      },
+      "battery_chemistry": {
+        "name": "Battery chemistry"
+      },
+      "cells_series": {
+        "name": "Cells in series"
+      },
+      "cells_parallel": {
+        "name": "Cells in parallel"
+      },
+      "ac_charge_max_power": {
+        "name": "Maximum AC charging power"
+      },
+      "ac_charge_level_setting_watts": {
+        "name": "AC charge level setting"
+      },
+      "dc_input_max_power": {
+        "name": "DC input maximum power"
+      },
+      "dc_input_max_current": {
+        "name": "DC input maximum current"
+      },
+      "dc_input_min_voltage": {
+        "name": "DC input minimum voltage"
+      },
+      "dc_input_max_voltage": {
+        "name": "DC input maximum voltage"
+      },
+      "ac_input_state_code": {
+        "name": "AC input state code"
+      },
+      "protocol_version": {
+        "name": "Protocol version"
+      },
+      "hardware_id": {
+        "name": "Hardware ID"
+      },
+      "system_state": {
+        "name": "System state"
+      },
+      "bms_status": {
+        "name": "BMS status"
+      },
+      "shutdown_wait_time": {
+        "name": "Auto shutdown time"
+      },
+      "inverter_output_power": {
+        "name": "Inverter output power"
+      },
+      "inverter_apparent_power": {
+        "name": "Inverter apparent power"
+      },
+      "ble_rssi": {
+        "name": "Bluetooth signal"
+      },
+      "ble_via": {
+        "name": "Connected via"
+      }
+    },
+    "binary_sensor": {
+      "connected": {
+        "name": "Bluetooth connection"
+      },
+      "s1_connected": {
+        "name": "Expansion 1"
+      },
+      "s2_connected": {
+        "name": "Expansion 2"
+      },
+      "s3_connected": {
+        "name": "Expansion 3"
+      },
+      "s4_connected": {
+        "name": "Expansion 4"
+      },
+      "grid_present": {
+        "name": "Grid input"
+      },
+      "grid_charging": {
+        "name": "Grid charging"
+      },
+      "dc_input_present": {
+        "name": "Solar (DC) input"
+      },
+      "dc_charging": {
+        "name": "Solar (DC) charging"
+      },
+      "car_input_present": {
+        "name": "Car input"
+      },
+      "car_charging": {
+        "name": "Car charging"
+      },
+      "hv_pv_present": {
+        "name": "High-voltage solar input"
+      },
+      "hv_pv_charging": {
+        "name": "High-voltage solar charging"
+      },
+      "ac_inverter_output": {
+        "name": "Inverter running"
+      },
+      "eco_mode": {
+        "name": "Eco mode"
+      },
+      "bms_charging": {
+        "name": "BMS charging"
+      },
+      "bms_discharging": {
+        "name": "BMS discharging"
+      },
+      "bms_fully_charged": {
+        "name": "BMS fully charged"
+      },
+      "bms_balancing": {
+        "name": "BMS balancing"
+      },
+      "fault": {
+        "name": "Fault"
+      }
+    },
+    "switch": {
+      "usb_output": {
+        "name": "USB output"
+      },
+      "dc_output": {
+        "name": "DC output"
+      },
+      "ac_output": {
+        "name": "AC output"
+      },
+      "ac_silent_charging": {
+        "name": "Silent AC charging"
+      },
+      "key_sound": {
+        "name": "Key sound"
+      },
+      "dc_source_mode": {
+        "name": "DC source mode (MPPT off)"
+      }
+    },
+    "number": {
+      "charge_limit": {
+        "name": "AC charge limit"
+      },
+      "discharge_limit": {
+        "name": "Discharge limit"
+      },
+      "dc_input_current_limit": {
+        "name": "Solar (DC) current limit"
+      },
+      "ac_charge_delay": {
+        "name": "AC charge delay"
+      }
+    },
+    "select": {
+      "light_mode": {
+        "name": "Light",
+        "state": {
+          "off": "Off",
+          "on": "On",
+          "sos": "SOS",
+          "flash": "Flash"
+        }
+      },
+      "ac_charge_level": {
+        "name": "AC charge level",
+        "state": {
+          "level_1": "Level 1",
+          "level_2": "Level 2",
+          "level_3": "Level 3",
+          "level_4": "Level 4",
+          "level_5": "Level 5"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "{name} is not connected over Bluetooth right now."
+    },
+    "write_refused": {
+      "message": "Blocked for safety: {reason}."
+    },
+    "write_failed": {
+      "message": "The power station did not accept the change: {reason}."
+    }
+  }
+}

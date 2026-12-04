@@ -1,0 +1,50 @@
+{
+  "domain": "brightems_ble",
+  "name": "BrightEMS Power Stations (FOSSiBOT, AFERIY, ABOK) Bluetooth",
+  "bluetooth": [
+    {
+      "local_name": "POWER-*",
+      "connectable": true
+    },
+    {
+      "local_name": "FOSSIBOT*",
+      "connectable": true
+    },
+    {
+      "local_name": "AFERIY*",
+      "connectable": true
+    },
+    {
+      "local_name": "FOSS_*",
+      "connectable": true
+    },
+    {
+      "local_name": "ABOK*",
+      "connectable": true
+    },
+    {
+      "local_name": "INDIEN*",
+      "connectable": true
+    },
+    {
+      "local_name": "SOLARPLAY*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@aogden24-byte"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/aogden24-byte/brightems_ble",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/aogden24-byte/brightems_ble/issues",
+  "loggers": [
+    "custom_components.brightems_ble"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}
