@@ -1,1 +1,4 @@
 pytest-homeassistant-custom-component
+# Home Assistant Bluetooth stack (not installed by the test plugin)
+aiousbwatcher
+pyserial
