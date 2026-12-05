@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- New brand icon: a cartoon power station in three-quarter view.
+
 ## 0.1.1
 
 - AC output voltage and frequency are unavailable while the AC output is off, instead of showing the idle inverter's residual reading.
