@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-- New brand icon: a cartoon power station in three-quarter view.
+- New brand icon: an illustrated power station in three-quarter view.
 
 ## 0.1.1
 
